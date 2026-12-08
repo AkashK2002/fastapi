@@ -1,13 +1,24 @@
+import os
 import mysql.connector
 
-
 def get_connection():
-    return mysql.connector.connect(
-        host="localhost",
-        user="root",
-        password="root",
-        database="akash"
-    )
+    host = os.getenv("DB_HOST", "localhost")
+    
+    config = {
+        "host": host,
+        "port": int(os.getenv("DB_PORT", 3306)),
+        "user": os.getenv("DB_USER", "root"),
+        "password": os.getenv("DB_PASSWORD", "root"),
+        "database": os.getenv("DB_NAME", "akash"),
+    }
+
+    # Enables TLS/SSL automatically when connecting to TiDB Cloud
+    if "tidbcloud.com" in host:
+        config["ssl_ca"] = os.getenv("SSL_CA_PATH", "/etc/ssl/certs/ca-certificates.crt")
+        config["ssl_verify_cert"] = True
+
+    return mysql.connector.connect(**config)
+
 
 
 def get_persons():
