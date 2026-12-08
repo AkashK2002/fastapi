@@ -46,6 +46,11 @@ def delete_student(person_id: int):
 # -----------------------------
 # Welcome APIs
 # -----------------------------
+
+@app.get("/")
+def home():
+    return {"status": "FastAPI is running"}
+
 @app.get("/welcome")
 def welcome_msg():
     return {
