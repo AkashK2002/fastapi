@@ -2,7 +2,10 @@ import os
 import requests
 import streamlit as st
 
-BASE_URL = os.getenv("API_BASE_URL", "https://onrender.com")
+BASE_URL = os.getenv(
+    "API_BASE_URL",
+    "https://fastapi-vww0.onrender.com"
+).rstrip("/")
 REQUEST_TIMEOUT = 60  # Allows Render free tier time to wake up
 
 st.set_page_config(page_title="Student Management", page_icon="🎓")
